@@ -7,7 +7,7 @@ import { services, featuredServiceIds } from '../data/siteData';
 
 const stats = [
   { value: 50, suffix: '+', label: 'Projects Delivered' },
-  { value: 200, suffix: '+', label: 'Interns Trained' },
+  { value: 500, suffix: '+', label: 'Students Trained' },
   { value: 10, suffix: '+', label: 'Technologies' },
   { value: 3, suffix: '+', label: 'Years Experience' },
 ];

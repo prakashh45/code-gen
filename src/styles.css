@@ -1117,7 +1117,7 @@ button {
 
 .founder__avatar--photo {
   object-fit: cover;
-  object-position: 50% 20%;
+  object-position: center;
   background: var(--light-blue);
 }
 
