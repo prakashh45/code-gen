@@ -10,7 +10,7 @@ export const company = {
   phoneHref: 'tel:+917620633569',
   email: 'codegentechnologiess@gmail.com',
   emailHref: 'mailto:codegentechnologiess@gmail.com',
-  founded: 2024,
+  founded: 2022,
   founder: 'Shubham Mane',
   hours: 'Mon - Sat, 9:00 AM - 7:00 PM',
 };

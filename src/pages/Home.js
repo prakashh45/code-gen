@@ -10,7 +10,7 @@ const stats = [
   { value: 50, suffix: '+', label: 'Projects Delivered' },
   { value: 500, suffix: '+', label: 'Students Trained' },
   { value: 10, suffix: '+', label: 'Technologies' },
-  { value: 3, suffix: '+', label: 'Years Experience' },
+  { value: 4, suffix: '+', label: 'Years Experience' },
 ];
 
 const reasons = [

@@ -29,9 +29,9 @@ const pillars = [
 ];
 
 const timeline = [
-  { year: '2024', title: 'Founded', text: 'CodeGen Technologies opens in Satara as a software development firm.' },
-  { year: '2025', title: 'First batch of interns', text: 'Our first internship cohort joins the head office and works on live projects.' },
-  { year: '2025', title: 'Expanded service offerings', text: 'Cloud, cyber security, machine learning and design join our development practice.' },
+  { year: '2022', title: 'Founded', text: 'CodeGen Technologies opens in Satara as a software development firm.' },
+  { year: '2023', title: 'First batch of interns', text: 'Our first internship cohort joins the head office and works on live projects.' },
+  { year: '2024', title: 'Expanded service offerings', text: 'Cloud, cyber security, machine learning and design join our development practice.' },
   { year: '2026', title: '500+ students trained', text: 'More than five hundred students have now trained with our team.' },
 ];
 
