@@ -1,15 +1,4 @@
-import {
-  FiCoffee,
-  FiSmartphone,
-  FiBarChart2,
-  FiTerminal,
-  FiLayers,
-  FiCpu,
-  FiPenTool,
-  FiTablet,
-  FiCloud,
-  FiShield,
-} from 'react-icons/fi';
+import { techLogos } from './techLogos';
 
 export const company = {
   name: 'CodeGen Technologies',
@@ -19,8 +8,8 @@ export const company = {
   phone: '7620633569',
   phoneDisplay: '+91 76206 33569',
   phoneHref: 'tel:+917620633569',
-  email: 'codegentechnologies@gmail.com',
-  emailHref: 'mailto:codegentechnologies@gmail.com',
+  email: 'codegentechnologiess@gmail.com',
+  emailHref: 'mailto:codegentechnologiess@gmail.com',
   founded: 2024,
   founder: 'Shubham Mane',
   hours: 'Mon - Sat, 9:00 AM - 7:00 PM',
@@ -34,12 +23,12 @@ export const navLinks = [
   { to: '/contact', label: 'Contact' },
 ];
 
-export const services = [
+const serviceList = [
   {
     id: 'java-full-stack',
     name: 'Java Full Stack Development',
     shortName: 'Java Full Stack',
-    icon: FiCoffee,
+    logo: 'Java',
     short: 'Enterprise-grade web platforms built on Java and Spring Boot.',
     description:
       'Robust, secure web applications for businesses that need to scale. We pair a Spring Boot backend with a modern React frontend and a well-modelled relational database.',
@@ -57,7 +46,7 @@ export const services = [
     id: 'flutter',
     name: 'Flutter Development',
     shortName: 'Flutter',
-    icon: FiSmartphone,
+    logo: 'Flutter',
     short: 'One codebase, polished apps on Android and iOS.',
     description:
       'Cross-platform mobile apps with native performance and a single codebase. Ideal for startups and businesses that need to reach both platforms quickly.',
@@ -75,13 +64,13 @@ export const services = [
     id: 'data-science',
     name: 'Data Science',
     shortName: 'Data Science',
-    icon: FiBarChart2,
+    logo: 'Jupyter',
     short: 'Turning raw business data into decisions you can act on.',
     description:
       'Data analysis, visualisation and predictive modelling with Python. We help teams understand what their data is saying and forecast what comes next.',
     details:
       'Our work covers data cleaning pipelines, exploratory analysis, interactive dashboards and statistical models for forecasting, segmentation and churn prediction.',
-    tags: ['Python', 'Pandas', 'NumPy', 'Power BI', 'SQL'],
+    tags: ['Python', 'Pandas', 'NumPy', 'Jupyter', 'Power BI', 'SQL'],
     skills: [
       'Data wrangling with Pandas and NumPy',
       'Exploratory analysis and statistics',
@@ -93,7 +82,7 @@ export const services = [
     id: 'python',
     name: 'Python Development',
     shortName: 'Python',
-    icon: FiTerminal,
+    logo: 'Python',
     short: 'Web apps, automation scripts and APIs in Python.',
     description:
       'Fast, maintainable backends and automation built with Django and Flask. Python lets us move quickly without compromising on code quality.',
@@ -111,7 +100,7 @@ export const services = [
     id: 'mern-stack',
     name: 'MERN Stack Development',
     shortName: 'MERN Stack',
-    icon: FiLayers,
+    logo: 'MongoDB',
     short: 'Full-stack JavaScript products, from database to UI.',
     description:
       'Modern web applications built entirely in JavaScript with MongoDB, Express, React and Node.js. Great for fast-moving products and real-time features.',
@@ -129,7 +118,7 @@ export const services = [
     id: 'machine-learning',
     name: 'Machine Learning',
     shortName: 'Machine Learning',
-    icon: FiCpu,
+    logo: 'TensorFlow',
     short: 'Practical ML models and AI features for real products.',
     description:
       'Machine learning models, neural networks and AI-powered features built with TensorFlow and PyTorch, designed to solve a defined business problem.',
@@ -147,7 +136,7 @@ export const services = [
     id: 'ui-ux',
     name: 'UI/UX Design',
     shortName: 'UI/UX Design',
-    icon: FiPenTool,
+    logo: 'Figma',
     short: 'Interfaces that are clear, usable and on-brand.',
     description:
       'User research, wireframing and high-fidelity prototyping in Figma. We design products people understand on first use.',
@@ -165,7 +154,7 @@ export const services = [
     id: 'android',
     name: 'Android Development',
     shortName: 'Android',
-    icon: FiTablet,
+    logo: 'Android',
     short: 'Native Android apps built with Kotlin and Java.',
     description:
       'Native Android applications that take full advantage of the platform, built with Kotlin, Java and modern Jetpack libraries.',
@@ -183,7 +172,7 @@ export const services = [
     id: 'cloud-computing',
     name: 'Cloud Computing',
     shortName: 'Cloud Computing',
-    icon: FiCloud,
+    logo: 'AWS',
     short: 'Reliable cloud infrastructure and DevOps pipelines.',
     description:
       'Infrastructure on AWS, Azure and GCP, plus the DevOps practices that keep deployments predictable and costs under control.',
@@ -201,7 +190,7 @@ export const services = [
     id: 'cyber-security',
     name: 'Cyber Security',
     shortName: 'Cyber Security',
-    icon: FiShield,
+    logo: 'Kali Linux',
     short: 'Finding the gaps in your systems before attackers do.',
     description:
       'Vulnerability assessment, penetration testing and security audits for web applications, networks and internal systems.',
@@ -216,6 +205,13 @@ export const services = [
     ],
   },
 ];
+
+// Attach the brand logo and colour of each service's main technology.
+export const services = serviceList.map((service) => ({
+  ...service,
+  icon: techLogos[service.logo].icon,
+  color: techLogos[service.logo].color,
+}));
 
 export const featuredServiceIds = [
   'java-full-stack',

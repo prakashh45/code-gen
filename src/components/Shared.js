@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiChevronRight } from 'react-icons/fi';
+import { techLogos } from '../data/techLogos';
 
 const MotionLink = motion.create(Link);
 
@@ -105,5 +106,36 @@ export function PageHeader({ title, crumb, subtitle }) {
         )}
       </div>
     </section>
+  );
+}
+
+// Brand-coloured logo tile for a service / program. The colour is dynamic, so it is passed as a CSS variable.
+export function ServiceIcon({ service, size }) {
+  const Icon = service.icon;
+  return (
+    <div
+      className={`icon-box icon-box--brand ${size ? `icon-box--${size}` : ''}`}
+      style={{ '--brand': service.color }}
+    >
+      <Icon aria-hidden="true" />
+    </div>
+  );
+}
+
+// Technology pills with the official logo where one exists.
+export function TechTags({ tags }) {
+  return (
+    <div className="tags">
+      {tags.map((tag) => {
+        const tech = techLogos[tag];
+        const Icon = tech?.icon;
+        return (
+          <span className="tag" key={tag}>
+            {Icon && <Icon className="tag__logo" style={{ color: tech.color }} aria-hidden="true" />}
+            {tag}
+          </span>
+        );
+      })}
+    </div>
   );
 }

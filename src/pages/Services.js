@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiArrowRight, FiX, FiCheck, FiSearch, FiCode, FiCheckCircle, FiUploadCloud } from 'react-icons/fi';
-import { Page, PageHeader, SectionHeading, Button } from '../components/Shared';
+import { Page, PageHeader, SectionHeading, Button, ServiceIcon, TechTags } from '../components/Shared';
 import { services } from '../data/siteData';
 
 const steps = [
@@ -22,8 +22,6 @@ function ServiceModal({ service, onClose }) {
       document.body.classList.remove('no-scroll');
     };
   }, [onClose]);
-
-  const Icon = service.icon;
 
   return (
     <motion.div
@@ -48,9 +46,7 @@ function ServiceModal({ service, onClose }) {
         <button type="button" className="modal__close" onClick={onClose} aria-label="Close details">
           <FiX />
         </button>
-        <div className="icon-box">
-          <Icon />
-        </div>
+        <ServiceIcon service={service} />
         <h3 id="service-modal-title">{service.name}</h3>
         <p>{service.description}</p>
         <p>{service.details}</p>
@@ -62,13 +58,7 @@ function ServiceModal({ service, onClose }) {
             </li>
           ))}
         </ul>
-        <div className="tags">
-          {service.tags.map((tag) => (
-            <span className="tag" key={tag}>
-              {tag}
-            </span>
-          ))}
-        </div>
+        <TechTags tags={service.tags} />
         <div className="modal__actions">
           <Button to="/contact?subject=service" variant="primary">
             Discuss a Project
@@ -103,7 +93,6 @@ function Services() {
           />
           <div className="card-grid card-grid--2">
             {services.map((service, i) => {
-              const Icon = service.icon;
               return (
                 <motion.article
                   className="card service-detail"
@@ -115,20 +104,12 @@ function Services() {
                   transition={{ duration: 0.3 }}
                 >
                   <div className="service-detail__head">
-                    <div className="icon-box">
-                      <Icon />
-                    </div>
+                    <ServiceIcon service={service} />
                     <span className="service-detail__num">{String(i + 1).padStart(2, '0')}</span>
                   </div>
                   <h3>{service.name}</h3>
                   <p>{service.description}</p>
-                  <div className="tags">
-                    {service.tags.map((tag) => (
-                      <span className="tag" key={tag}>
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                  <TechTags tags={service.tags} />
                   <button type="button" className="text-link" onClick={() => setActive(service)}>
                     Learn More <FiArrowRight />
                   </button>

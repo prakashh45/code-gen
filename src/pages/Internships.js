@@ -18,7 +18,7 @@ import {
   FiCode,
   FiStar,
 } from 'react-icons/fi';
-import { Page, PageHeader, SectionHeading, Button } from '../components/Shared';
+import { Page, PageHeader, SectionHeading, Button, ServiceIcon, TechTags } from '../components/Shared';
 import { services } from '../data/siteData';
 
 const benefits = [
@@ -123,7 +123,6 @@ function Internships() {
           />
           <div className="card-grid card-grid--3">
             {services.map((program, i) => {
-              const Icon = program.icon;
               return (
                 <motion.article
                   className="card program-card"
@@ -134,9 +133,7 @@ function Internships() {
                   transition={{ duration: 0.3 }}
                 >
                   <div className="program-card__head">
-                    <div className="icon-box icon-box--sm">
-                      <Icon />
-                    </div>
+                    <ServiceIcon service={program} size="sm" />
                     <h3>{program.shortName}</h3>
                   </div>
                   <div className="program-card__meta">
@@ -147,6 +144,7 @@ function Internships() {
                       <FiMapPin /> Offline (Head Office, Satara)
                     </span>
                   </div>
+                  <TechTags tags={program.tags} />
                   <ul className="check-list">
                     {program.skills.map((skill) => (
                       <li key={skill}>

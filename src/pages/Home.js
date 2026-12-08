@@ -2,8 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useInView, animate } from 'framer-motion';
 import { FiArrowRight, FiUsers, FiBriefcase, FiAward } from 'react-icons/fi';
-import { Page, Button, SectionHeading } from '../components/Shared';
+import { Page, Button, SectionHeading, ServiceIcon } from '../components/Shared';
 import { services, featuredServiceIds } from '../data/siteData';
+import { techLogos, featuredTech } from '../data/techLogos';
 
 const stats = [
   { value: 50, suffix: '+', label: 'Projects Delivered' },
@@ -162,7 +163,6 @@ function Home() {
           />
           <div className="card-grid card-grid--3">
             {featured.map((service, i) => {
-              const Icon = service.icon;
               return (
                 <motion.article
                   className="card service-card"
@@ -172,9 +172,7 @@ function Home() {
                   whileHover={{ y: -4 }}
                   transition={{ duration: 0.3, ease: 'easeOut' }}
                 >
-                  <div className="icon-box">
-                    <Icon />
-                  </div>
+                  <ServiceIcon service={service} />
                   <h3>{service.shortName}</h3>
                   <p>{service.short}</p>
                 </motion.article>
@@ -190,6 +188,33 @@ function Home() {
       </section>
 
       <section className="section section--muted">
+        <div className="container">
+          <SectionHeading
+            label="Our Tech Stack"
+            title="Technologies we teach and build with"
+            subtitle="The same tools our developers use on client projects are the ones our students learn, hands-on, from day one."
+          />
+          <ul className="tech-wall">
+            {featuredTech.map((name, i) => {
+              const { icon: Icon, color } = techLogos[name];
+              return (
+                <li
+                  className="tech-wall__item"
+                  key={name}
+                  style={{ '--brand': color }}
+                  data-aos="zoom-in"
+                  data-aos-delay={(i % 6) * 50}
+                >
+                  <Icon aria-hidden="true" />
+                  <span>{name}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="container">
           <SectionHeading
             label="Why CodeGen"
